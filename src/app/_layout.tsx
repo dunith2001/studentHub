@@ -1,18 +1,27 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from 'expo-router';
-import * as SplashScreen from 'expo-splash-screen';
-import { useColorScheme } from 'react-native';
+import { MaterialCommunityIcons } from '@expo/vector-icons';
+import { Tabs } from "expo-router";
 
-import { AnimatedSplashOverlay } from '@/components/animated-icon';
-import AppTabs from '@/components/app-tabs';
+export default function RootLayout() {
+  return(
+  <Tabs screenOptions={{tabBarActiveTintColor: "blue"}}>
+    <Tabs.Screen
+    name="(home)"
+    options={{
+      title: "Home",
+      headerShown: false,
+      tabBarIcon:({color})=><MaterialCommunityIcons name="home" size={24}
+      Color={color}/>
+    }}
+    />
+    <Tabs.Screen
+    name="clock"
+    options={{
+      title: "Live Clock",
+      tabBarIcon: ({color})=><MaterialCommunityIcons name="clock" size={24}
+      Color={color}/>
+    }}
+    />
+    </Tabs>
 
-SplashScreen.preventAutoHideAsync();
-
-export default function TabLayout() {
-  const colorScheme = useColorScheme();
-  return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <AnimatedSplashOverlay />
-      <AppTabs />
-    </ThemeProvider>
-  );
+);
 }
